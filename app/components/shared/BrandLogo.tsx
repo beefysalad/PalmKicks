@@ -1,7 +1,16 @@
 import { cn } from "@/lib/utils";
 
 /** Brands that ship an SVG mark in /public/brands. Others fall back to a monogram. */
-const LOGOS = new Set(["nike", "adidas", "newbalance", "jordan", "puma", "reebok"]);
+const LOGOS = new Set([
+  "nike",
+  "adidas",
+  "newbalance",
+  "jordan",
+  "puma",
+  "reebok",
+  "fila",
+  "underarmour",
+]);
 
 export const brandKey = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]/g, "");

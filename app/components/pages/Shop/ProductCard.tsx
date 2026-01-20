@@ -19,6 +19,8 @@ interface ProductCardProps {
   fill?: boolean;
   /** Fades the card back, e.g. when another brand filter is active. */
   dimmed?: boolean;
+  /** Show the whole product photo (transparent cut-outs) instead of cropping. */
+  contain?: boolean;
   className?: string;
 }
 
@@ -40,6 +42,7 @@ const ProductCard = ({
   index,
   fill = false,
   dimmed = false,
+  contain = false,
   className,
 }: ProductCardProps) => {
   const shouldReduceMotion = useReducedMotion();
@@ -88,7 +91,7 @@ const ProductCard = ({
                       width={fill ? 700 : 300}
                       height={fill ? 700 : 300}
                       loading='lazy'
-                      className='h-full w-full object-cover'
+                      className={cn("h-full w-full", contain ? "object-contain" : "object-cover")}
                     />
                   </motion.div>
                   {isOnSale(product) && (

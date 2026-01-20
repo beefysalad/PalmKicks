@@ -10,7 +10,9 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:seed:products": "tsx prisma/seed.ts --products-only",
+    "db:seed:images": "tsx prisma/refresh-catalog-images.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

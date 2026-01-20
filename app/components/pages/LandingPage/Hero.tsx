@@ -14,6 +14,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, type MouseEvent, type ReactNode } from "react";
+import BrandLogo from "../../shared/BrandLogo";
 import ShoeArt from "../../shared/ShoeArt";
 import FloatingOrbs from "./FloatingOrbs";
 import { easeOut, fadeUp, springBouncy, stagger } from "@/lib/motion";
@@ -26,6 +27,27 @@ const WORDS = [
   { text: "Authentic", accent: true },
   { text: "Sneakers", accent: true },
 ];
+
+const ORBIT = [
+  "Nike",
+  "Puma",
+  "Adidas",
+  "Fila",
+  "New Balance",
+  "Under Armour",
+  "Jordan",
+  "Reebok",
+].map(
+  (name, i, all) => {
+    const a = (i / all.length) * Math.PI * 2 - Math.PI / 2;
+    return {
+      name,
+      left: Math.round((50 + 50 * Math.cos(a)) * 100) / 100,
+      top: Math.round((50 + 50 * Math.sin(a)) * 100) / 100,
+    };
+  }
+);
+const ORBIT_SECONDS = 36;
 
 const wordVariants = {
   hidden: { y: "112%", rotate: 4 },
@@ -196,6 +218,28 @@ const Hero = () => {
               </Button>
             </motion.div>
           </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            className='mt-8 grid grid-cols-3 gap-3 md:hidden'
+          >
+            <div>
+              <p className='text-2xl font-bold text-primary tabular-nums'>
+                <CountUp to={100} suffix='+' />
+              </p>
+              <p className='text-xs text-muted-foreground'>Premium Kicks</p>
+            </div>
+            <div>
+              <p className='text-2xl font-bold text-primary tabular-nums'>
+                <CountUp to={100} suffix='%' />
+              </p>
+              <p className='text-xs text-muted-foreground'>Authentic</p>
+            </div>
+            <div>
+              <p className='text-2xl font-bold text-primary'>Fast</p>
+              <p className='text-xs text-muted-foreground'>Shipping</p>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* Parallax stage */}
@@ -205,15 +249,32 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.4, ease: easeOut }}
-          className='relative min-h-[420px] flex-1 basis-[420px] md:min-h-[520px]'
+          className='relative min-h-[300px] w-full flex-1 basis-[420px] md:min-h-[520px]'
         >
           <Layer x={sx} y={sy} depth={-10} className='absolute inset-0'>
             <div className='absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_35%_30%,color-mix(in_oklch,var(--primary)_38%,transparent),transparent_70%)]' />
             <motion.div
               className='absolute inset-[6%] rounded-full border border-dashed border-primary/35'
               animate={reduce ? undefined : { rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-            />
+              transition={{ duration: ORBIT_SECONDS, repeat: Infinity, ease: "linear" }}
+            >
+              {ORBIT.map((b) => (
+                <div
+                  key={b.name}
+                  className='absolute hidden -translate-x-1/2 -translate-y-1/2 md:block'
+                  style={{ left: `${b.left}%`, top: `${b.top}%` }}
+                >
+                  {/* Counter-rotate so each logo stays upright while the ring spins. */}
+                  <motion.div
+                    animate={reduce ? undefined : { rotate: -360 }}
+                    transition={{ duration: ORBIT_SECONDS, repeat: Infinity, ease: "linear" }}
+                    className='flex h-14 w-14 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-lg backdrop-blur-md md:h-14 md:w-14'
+                  >
+                    <BrandLogo name={b.name} className='h-6 w-6' />
+                  </motion.div>
+                </div>
+              ))}
+            </motion.div>
             <motion.div
               className='absolute inset-[18%] rounded-full border border-foreground/10'
               animate={reduce ? undefined : { rotate: -360 }}
@@ -222,16 +283,16 @@ const Hero = () => {
           </Layer>
 
           <Layer x={sx} y={sy} depth={-26} className='absolute inset-x-[4%] top-[18%]'>
-            <ShoeArt className='-rotate-[14deg] text-[#2fd6a1] drop-shadow-[0_40px_36px_rgba(0,0,0,.55)]' />
+            <ShoeArt logo='Nike' className='-rotate-[14deg] text-[#2fd6a1] drop-shadow-[0_40px_36px_rgba(0,0,0,.55)]' />
           </Layer>
           <Layer x={sx} y={sy} depth={44} className='absolute -left-[2%] bottom-[6%] w-[34%]'>
-            <ShoeArt className='rotate-[10deg] text-[#e8a46b] drop-shadow-[0_18px_18px_rgba(0,0,0,.5)]' />
+            <ShoeArt logo='Adidas' className='rotate-[10deg] text-[#e8a46b] drop-shadow-[0_18px_18px_rgba(0,0,0,.5)]' />
           </Layer>
           <Layer x={sx} y={sy} depth={-52} className='absolute -right-[2%] top-[2%] w-[28%]'>
-            <ShoeArt className='-rotate-[22deg] text-[#7aa2f7] drop-shadow-[0_14px_14px_rgba(0,0,0,.5)]' />
+            <ShoeArt logo='New Balance' className='-rotate-[22deg] text-[#7aa2f7] drop-shadow-[0_14px_14px_rgba(0,0,0,.5)]' />
           </Layer>
 
-          <Layer x={sx} y={sy} depth={18} className='absolute left-[2%] top-[10%]'>
+          <Layer x={sx} y={sy} depth={18} className='absolute left-[2%] top-[10%] hidden md:block'>
             <Chip delay={-1}>
               <p className='text-2xl font-bold leading-none text-primary tabular-nums'>
                 <CountUp to={100} suffix='+' />
@@ -239,7 +300,7 @@ const Hero = () => {
               <p className='mt-1 text-xs text-muted-foreground'>Premium Kicks</p>
             </Chip>
           </Layer>
-          <Layer x={sx} y={sy} depth={-22} className='absolute bottom-[22%] right-0'>
+          <Layer x={sx} y={sy} depth={-22} className='absolute bottom-[22%] right-0 hidden md:block'>
             <Chip delay={-3}>
               <p className='text-2xl font-bold leading-none text-primary tabular-nums'>
                 <CountUp to={100} suffix='%' />
@@ -247,7 +308,7 @@ const Hero = () => {
               <p className='mt-1 text-xs text-muted-foreground'>Authentic</p>
             </Chip>
           </Layer>
-          <Layer x={sx} y={sy} depth={14} className='absolute -bottom-[2%] left-[38%]'>
+          <Layer x={sx} y={sy} depth={14} className='absolute -bottom-[2%] left-[38%] hidden md:block'>
             <Chip delay={-4.5}>
               <p className='text-2xl font-bold leading-none text-primary'>Fast</p>
               <p className='mt-1 text-xs text-muted-foreground'>Shipping</p>

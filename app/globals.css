@@ -137,8 +137,13 @@
     animation: marquee 5s linear infinite;
     will-change: transform;
   }
+  .animate-marquee-slow {
+    animation: marquee 46s linear infinite;
+    will-change: transform;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
+    .animate-marquee,
+    .animate-marquee-slow {
       animation: none;
     }
   }

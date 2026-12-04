@@ -56,6 +56,39 @@ npm run dev
 
 Open http://localhost:3000 and the admin panel at http://localhost:3000/admin/login.
 
+### Populate the shoe catalog
+
+```bash
+npm run db:seed:products
+```
+
+Requires only `DATABASE_URL` and the migrated database. Adds 30 demo shoes (10 men’s,
+10 women’s, 10 kids’) with 60 matching local product photographs, gallery images,
+size variants, featured/latest selections, sale prices and some sold-out examples.
+Prices are sample PHP amounts and stock is synthetic (five per available variant).
+The pictured colorway is the only seeded color option; kids’ sizes preserve C/Y labels.
+
+The catalog is in `prisma/catalog.json`; photos are in `public/products/seed`.
+The storefront uses transparent PNG cutouts made with the built-in imagegen tool.
+Original JPEGs remain available for old order snapshots and cached carts.
+To update an already-seeded database after pulling the PNG assets, run
+`npm run db:seed:images`. This updates only matching original seed image URLs;
+it does not reset inventory, pricing, or custom admin-uploaded images. It is safe
+to rerun, and validates all replacement files before updating the database.
+
+Cutout prompt used for each original photograph: “Remove only the plain white/light
+grey background to genuine alpha transparency. Preserve the photographed objects,
+logos, text, colors, white materials, stitching, shape, count, camera angle, square
+composition and crop. Keep a subtle contact shadow. Do not redesign or add objects.”
+
+Product and photo source URLs are recorded in each catalog entry. Photos originate
+from Sneakersnstuff product listings; they are third-party assets, not a grant of
+commercial image rights. Replace with your own or licensed photography for launch.
+
+Reruns add missing seed IDs and preserve existing products, edits, stock, accounts,
+and orders. Earlier sample products are retained. `npm run db:seed` includes this
+catalog along with the existing admin/configuration bootstrap.
+
 ### Environment variables
 
 `.env.example` is the canonical list. Never commit `.env`.
@@ -90,6 +123,8 @@ If you ever reused credentials from this repository's git history (earlier commi
 | `npm run build` | `prisma generate && next build`. Does not touch the database |
 | `npm start` | Production server |
 | `npm run db:migrate` | `prisma migrate deploy`: applies pending migrations |
+| `npm run db:seed:images` | Replaces original seed photo URLs with transparent PNGs without resetting products |
+| `npm run db:seed:products` | Adds missing catalog products and brands; preserves existing inventory |
 | `npm run db:seed` | Seeds admins, brands, products and configuration; exits non-zero on failure |
 | `npm run lint` | ESLint |
 | `npm test` | Vitest (single run); `npm run test:watch` for watch mode |

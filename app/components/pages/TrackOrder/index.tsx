@@ -3,10 +3,8 @@ import Tracking from "./Tracking";
 
 const Track = () => {
   return (
-    <main className='min-h-screen py-12'>
-      <div className='w-full px-4'>
-        <Tracking />
-      </div>
+    <main className='min-h-screen overflow-x-clip px-4 pb-20 pt-14'>
+      <Tracking />
     </main>
   );
 };

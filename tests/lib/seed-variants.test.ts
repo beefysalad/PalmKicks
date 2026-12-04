@@ -16,10 +16,10 @@ vi.mock("@/app/generated/prisma/client", () => ({
   PrismaClient: class {
     admin = { findUnique: vi.fn(async () => ({ id: "admin" })) };
     brand = {
-      findMany: vi.fn(async () => [{ id: "brand" }]),
-      findFirst: vi.fn(async () => ({ id: "brand" })),
+      upsert: vi.fn(async () => ({ id: "brand" })),
+      findUniqueOrThrow: vi.fn(async () => ({ id: "brand" })),
     };
-    product = { findMany: vi.fn(async () => []), create: h.create };
+    product = { findUnique: vi.fn(async () => null), create: h.create };
     configurations = { findUnique: vi.fn(async () => ({ id: "config" })) };
     $disconnect = h.disconnect;
   },
